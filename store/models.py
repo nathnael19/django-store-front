@@ -3,9 +3,7 @@ from django.db import models
 
 class Collection (models.Model):
     title = models.CharField(max_length=255)
-    
-
-
+    featured_product = models.ForeignKey("Product", on_delete=models.SET_NULL, null=True, related_name="+")
 
 
 
@@ -23,7 +21,6 @@ class Product(models.Model):
     last_update = models.DateTimeField(auto_now=True)
     collection = models.ForeignKey(Collection,on_delete=models.PROTECT)
     promotions = models.ManyToManyField(Promotion)
-
 
 
 
@@ -70,7 +67,6 @@ class Order(models.Model):
 
 
 
-
 class OrderItem(models.Model):
     quantity = models.PositiveSmallIntegerField()
     order = models.ForeignKey(Order,on_delete=models.PROTECT)
@@ -85,11 +81,8 @@ class Cart(models.Model):
 
 
 
-
 class CartItem(models.Model):
     cart = models.ForeignKey(Cart,on_delete=models.CASCADE)
     product = models.ForeignKey(Product,on_delete=models.CASCADE)
     quantity = models.PositiveSmallIntegerField()
-
-
 
